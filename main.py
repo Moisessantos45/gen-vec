@@ -1,9 +1,13 @@
-from pathlib import Path
-from contextlib import asynccontextmanager
 import asyncio
+import os
+from contextlib import asynccontextmanager
+from pathlib import Path
 from fastapi import FastAPI
 from pydantic import BaseModel
 from fastembed import TextEmbedding
+
+HOST = "127.0.0.1"
+PORT = int(os.getenv("PORT", "8000"))
 
 MODEL_DIR = str(
     Path(__file__).resolve().parent / "models" / "paraphrase-multilingual-MiniLM-L12-v2"
@@ -33,3 +37,8 @@ class EmbedRequest(BaseModel):
 def generate_embedding(req: EmbedRequest):
     vector = next(ml_models["embedder"].embed([req.text])).tolist()
     return {"embedding": vector}
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run("main:app", host=HOST, port=PORT)

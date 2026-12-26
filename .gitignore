@@ -11,3 +11,5 @@ wheels/
 models/
 
 .env
+ecosystem.config.js
+*.zip
